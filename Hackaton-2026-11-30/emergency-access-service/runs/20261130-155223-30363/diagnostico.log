@@ -1,0 +1,63 @@
+
+[2026-11-30T14:52:23.430681+00:00] CLI emergency --help
+usage: eunomia emergency [-h] <action> ...
+
+positional arguments:
+  <action>
+    up        Start AEMET and UME backends
+    down      Remove emergency backends
+    publish   Publish provider datasets
+
+optional arguments:
+  -h, --help  show this help message and exit
+
+[2026-11-30T14:52:23.648919+00:00] CLI up authority
+
+Starting authority authority (project eunomia-authority)
+ Container eunomia-authority-db Running 
+ Container eunomia-authority-wallet Running 
+ Container eunomia-authority Running 
+ Container eunomia-authority-db Waiting 
+ Container eunomia-authority-db Waiting 
+ Container eunomia-authority-db Healthy 
+ Container eunomia-authority-setup Starting 
+ Container eunomia-authority-db Healthy 
+ Container eunomia-authority-wallet-setup Starting 
+ Container eunomia-authority-setup Started 
+ Container eunomia-authority-wallet-setup Started 
+ Container eunomia-authority-wallet-setup Waiting 
+ Container eunomia-authority-wallet-setup Exited 
+ Container eunomia-authority-wallet Waiting 
+ Container eunomia-authority-setup Waiting 
+ Container eunomia-authority-setup Exited 
+ Container eunomia-authority-wallet Healthy 
+ Container eunomia-authority Waiting 
+ Container eunomia-authority-db Waiting 
+ Container eunomia-authority-wallet-setup Waiting 
+ Container eunomia-authority-wallet Waiting 
+ Container eunomia-authority-setup Waiting 
+ Container eunomia-authority-setup Exited 
+ Container eunomia-authority-db Healthy 
+ Container eunomia-authority Healthy 
+ Container eunomia-authority-wallet-setup Exited 
+ Container eunomia-authority-wallet Healthy 
+authority is ready
+
+Authority 'authority':
+  Console          http://127.0.0.1:1600/admin
+  API              http://127.0.0.1:1600/api/v1
+  From containers  http://host.docker.internal:1600
+  Postgres         127.0.0.1:15400
+  Logs             eunomia logs authority
+
+1 instance(s) up. See them all with: eunomia ls
+
+[2026-11-30T14:52:28.392280+00:00] CLI emergency up
+ Container aemet-backend Running 
+ Container ume-backend Running 
+ Container ume-backend Waiting 
+ Container aemet-backend Waiting 
+container aemet-backend is unhealthy
+command failed (1): docker compose --env-file /home/inarbaiza/GaiaX-Workshop/Hackaton-2026-11-30/eunomia-deployment/versions.env -f /home/inarbaiza/GaiaX-Workshop/Hackaton-2026-11-30/eunomia-deployment/emergency/service/docker-compose.yaml up -d --wait --remove-orphans
+
+[2026-11-30T14:52:29.461418+00:00] ServiceError('No se ha completado una operación de Eunomia. Consulta diagnostico.log.')

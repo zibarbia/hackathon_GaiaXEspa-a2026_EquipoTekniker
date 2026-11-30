@@ -1,0 +1,151 @@
+
+[2026-11-30T15:28:53.306188+00:00] CLI status
+NAME                      KIND             WHERE  URL                    ADMIN                        STATE
+aemet                     agent            local  http://127.0.0.1:1601  http://127.0.0.1:1601/admin  running (healthy)
+authority                 authority (eco)  local  http://127.0.0.1:1600  http://127.0.0.1:1600/admin  running (healthy)
+client-tekniker-6c439338  agent            local  http://127.0.0.1:1606  http://127.0.0.1:1606/admin  running (healthy)
+client-test-74190979      agent            local  http://127.0.0.1:1605  http://127.0.0.1:1605/admin  running (healthy)
+client-test-a9f08884      agent            local  http://127.0.0.1:1604  http://127.0.0.1:1604/admin  running (healthy)
+police                    agent            local  http://127.0.0.1:1603  http://127.0.0.1:1603/admin  running (healthy)
+ume                       agent            local  http://127.0.0.1:1602  http://127.0.0.1:1602/admin  running (healthy)
+
+demo factory (demo extension): not running (eunomia demo up)
+AEMET and UME simulated backends (emergency extension): running
+Simulated police patrol data (patrols extension): running
+
+[2026-11-30T15:28:54.402466+00:00] CLI catalog show aemet
+urn:dataset:84c040da-89fc-4e04-a545-08be7d3c2111  AEMET Weather Observations
+    HTTP_PULL  urn:distribution:683b949e-42bc-4f80-8066-4df2fe2025e4  -> urn:connector-instance:1142f0f2-3e0d-4dc8-aae8-08d5fdf5f8ba
+
+[2026-11-30T15:28:54.645798+00:00] CLI catalog show police
+urn:dataset:b810d227-30dc-41dd-9973-e831a60ebd01  Police Patrol Availability
+    HTTP_PULL  urn:distribution:e4f9dc9a-6705-4e56-a51c-f3054597d6d8  -> urn:connector-instance:b471101e-b91c-4803-bd48-f6525ea4c7cf
+
+[2026-11-30T15:28:54.915161+00:00] CLI catalog show ume
+urn:dataset:1ff1121c-74ab-435a-9e00-d688ac784f55  UME Wildfire Incidents
+    HTTP_PULL  urn:distribution:8e8b4a17-6591-40a8-a2d4-6ae356f03741  -> urn:connector-instance:e92c735a-f599-46dc-a7cd-bc47fdf3cac8
+
+[2026-11-30T15:29:07.422215+00:00] CLI agent add client-t-dc907e36 --authority authority
+
+Creating agent 'client-t-dc907e36': HTTP 1607, Postgres 15407
+
+Starting agent client-t-dc907e36 (project eunomia-client-t-dc907e36)
+ Network eunomia-client-t-dc907e36_default Creating 
+ Network eunomia-client-t-dc907e36_default Created 
+ Volume eunomia-client-t-dc907e36_db-data Creating 
+ Volume eunomia-client-t-dc907e36_db-data Created 
+ Container eunomia-client-t-dc907e36-redis Creating 
+ Container eunomia-client-t-dc907e36-db Creating 
+ Container eunomia-client-t-dc907e36-redis Created 
+ Container eunomia-client-t-dc907e36-db Created 
+ Container eunomia-client-t-dc907e36-setup Creating 
+ Container eunomia-client-t-dc907e36-wallet-setup Creating 
+ Container eunomia-client-t-dc907e36-setup Created 
+ Container eunomia-client-t-dc907e36-wallet-setup Created 
+ Container eunomia-client-t-dc907e36-wallet Creating 
+ Container eunomia-client-t-dc907e36-wallet Created 
+ Container eunomia-client-t-dc907e36 Creating 
+ Container eunomia-client-t-dc907e36 Created 
+ Container eunomia-client-t-dc907e36-redis Starting 
+ Container eunomia-client-t-dc907e36-db Starting 
+ Container eunomia-client-t-dc907e36-redis Started 
+ Container eunomia-client-t-dc907e36-db Started 
+ Container eunomia-client-t-dc907e36-db Waiting 
+ Container eunomia-client-t-dc907e36-db Waiting 
+ Container eunomia-client-t-dc907e36-db Healthy 
+ Container eunomia-client-t-dc907e36-db Healthy 
+ Container eunomia-client-t-dc907e36-setup Starting 
+ Container eunomia-client-t-dc907e36-wallet-setup Starting 
+ Container eunomia-client-t-dc907e36-setup Started 
+ Container eunomia-client-t-dc907e36-wallet-setup Started 
+ Container eunomia-client-t-dc907e36-wallet-setup Waiting 
+ Container eunomia-client-t-dc907e36-wallet-setup Exited 
+ Container eunomia-client-t-dc907e36-wallet Starting 
+ Container eunomia-client-t-dc907e36-wallet Started 
+ Container eunomia-client-t-dc907e36-wallet Waiting 
+ Container eunomia-client-t-dc907e36-setup Waiting 
+ Container eunomia-client-t-dc907e36-db Waiting 
+ Container eunomia-client-t-dc907e36-setup Exited 
+ Container eunomia-client-t-dc907e36-db Healthy 
+ Container eunomia-client-t-dc907e36-wallet Healthy 
+ Container eunomia-client-t-dc907e36 Starting 
+ Container eunomia-client-t-dc907e36 Started 
+ Container eunomia-client-t-dc907e36-wallet-setup Waiting 
+ Container eunomia-client-t-dc907e36-wallet Waiting 
+ Container eunomia-client-t-dc907e36-setup Waiting 
+ Container eunomia-client-t-dc907e36 Waiting 
+ Container eunomia-client-t-dc907e36-db Waiting 
+ Container eunomia-client-t-dc907e36-redis Waiting 
+ Container eunomia-client-t-dc907e36-setup Exited 
+ Container eunomia-client-t-dc907e36-redis Healthy 
+ Container eunomia-client-t-dc907e36-wallet Healthy 
+ Container eunomia-client-t-dc907e36-wallet-setup Exited 
+ Container eunomia-client-t-dc907e36-db Healthy 
+ Container eunomia-client-t-dc907e36 Healthy 
+client-t-dc907e36 is ready
+
+Agent 'client-t-dc907e36':
+  Console          http://127.0.0.1:1607/admin   (eunomia / eunomia)
+  API              http://127.0.0.1:1607/api/v1
+  From containers  http://host.docker.internal:1607
+  Postgres         127.0.0.1:15407
+  Logs             eunomia logs client-t-dc907e36
+
+Linking wallets
+Wallets linked: authority, client-t-dc907e36
+
+Registering client-t-dc907e36 with authority
+client-t-dc907e36 holds DataSpaceParticipant_jwt_vc_json
+
+Gaia-X credentials for client-t-dc907e36 from authority
+client-t-dc907e36 holds gx_VatId_jwt_vc_json
+Generating the self-attested Gaia-X VCs
+client-t-dc907e36 holds gx_LabelCredential_jwt_vc_json
+
+client-t-dc907e36 is onboarded with authority
+[36m
+Step 1 · client-t-dc907e36 (consumer) and aemet (provider)[0m
+[33mclient-t-dc907e36 DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiIxSVBpcjdNMGQ0N0Jra2pWTjdYR1duM2hSRXIwTFZ4U2JCUHY2NE9HZk5jQ081ZnVodzFmVV9iVGJwR0V1eDlqR0RkR05GcmNyeE9Lcm1NcndhVGZVYmsyWWt2UlpTTjBPUXA1QjNJcjc4OTBWblBrbWktMlNlTGNtcUVSdjRHOVJnVE1UZS1WcENRSkowU21XQkNZX0tpcGpGVzlFd1djZmtObzJqXzh6MWdrczdOZ0s5dGpUVG04dVZ5VFRfNUNlOUE4ekdGMHFUM09SRlk2Y0tobUxGWHpNR2FUYTJLUXZjMFZmVm5GdF9WOG5ZX0hkSXhndHhlRGpjVkdMaXZ2dVRPVDRJUFJrOGNCRXJHMGNjQ0FzZWhjSWRkUE1QTVdueUdZWjdCa0xwNGd4S3ZOOEM2WVFRdUlEZERxdWF5SXJGbnlCcHZSd3JYUVR3ekF1ZTN5M1EifQ[0m
+[33maemet     DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJrdW0yZWpici1kdDBrNFRpRjY5a0cxejB5bHZEYmRHQktLMld2QWVaM1JfVWxTTjBIcDZRX1FvWmp6UzBQVFNUVUE4bUZwSTM2RmdHU19kV3VsaUNrUXlSSDU3TGxUeTJwbUJqUW02VmdJOUdnZlU3UFhweGVyaGdBVVNvQjB4MUpwc19lckNnajlTbE8talp4dVFBanA1WjdjQVgtci1RNGdzMl9FcF9LMUtlVzlzQVVVSnZmZUhiLTBIb1JYMHhvbDN1Slg1QURBWW4wUDRSMjBZR1BWSFJpQ3RLb3FmSkVzdEJkT2JhWC1ZNVhZR29YenAycDVKaDJWSDVHaDgzR29UenNVWHA1MUJwbm5zeEpMNnlKeE5kcVNsemJxRlJEU19mZThMWllwTHVxeUhick5aNDFlVVhQM05tcjZGQlpOZmdOUFN4WjJjb0hDZUFrVmJiZFEifQ[0m
+[36m
+Connecting client-t-dc907e36 to aemet[0m
+[32mclient-t-dc907e36 is connected to aemet[0m
+[33mConsumer callback: http://host.docker.internal:1607/dsp/current[0m
+[36m
+Step 2 · Requesting the catalog of aemet[0m
+[32mCatalog returned 1 dataset(s)[0m
+[36m
+Step 3 · Contract negotiation[0m
+[32m  1/8 REQUESTED  consumerPid=urn:consumer-pid:bdf05c3c-9e12-4a07-9d4f-895a07e1a4b8 providerPid=urn:provider-pid:efad8cca-f76e-447a-8e19-8fb8959754db[0m
+[32m  2/8 OFFERED    (provider)[0m
+[32m  3/8 REQUESTED  (consumer)[0m
+[32m  4/8 OFFERED    (provider, final terms)[0m
+[32m  5/8 ACCEPTED   (consumer)[0m
+[32m  6/8 AGREED     (provider)[0m
+[32m  7/8 VERIFIED   (consumer)[0m
+[32m  8/8 FINALIZED  agreement=urn:agreement:668ca51a-a7b6-4afe-a4fd-e906678e9132[0m
+[32m  REQUESTED  consumerPid=urn:consumer-pid:db0b32a1-c537-40d7-9832-1ab10b4fd02d providerPid=urn:provider-pid:2ca7f5b4-b821-438b-8b48-5e5d27187265[0m
+[32m  STARTED    (provider)[0m
+[36m
+Step 1 · client-t-dc907e36 (consumer) and ume (provider)[0m
+[33mclient-t-dc907e36 DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiIxSVBpcjdNMGQ0N0Jra2pWTjdYR1duM2hSRXIwTFZ4U2JCUHY2NE9HZk5jQ081ZnVodzFmVV9iVGJwR0V1eDlqR0RkR05GcmNyeE9Lcm1NcndhVGZVYmsyWWt2UlpTTjBPUXA1QjNJcjc4OTBWblBrbWktMlNlTGNtcUVSdjRHOVJnVE1UZS1WcENRSkowU21XQkNZX0tpcGpGVzlFd1djZmtObzJqXzh6MWdrczdOZ0s5dGpUVG04dVZ5VFRfNUNlOUE4ekdGMHFUM09SRlk2Y0tobUxGWHpNR2FUYTJLUXZjMFZmVm5GdF9WOG5ZX0hkSXhndHhlRGpjVkdMaXZ2dVRPVDRJUFJrOGNCRXJHMGNjQ0FzZWhjSWRkUE1QTVdueUdZWjdCa0xwNGd4S3ZOOEM2WVFRdUlEZERxdWF5SXJGbnlCcHZSd3JYUVR3ekF1ZTN5M1EifQ[0m
+[33mume       DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJxVDJCdlhUT2FPaHFVcVdKNGlDYlQzbGcza2ZQUFZCd3I1T2RuWURSWHNQMDVuQzVhRXBPNlFtRWJVdzhnU2V4S2tGelIwb0RSdlpJamphcDZ4QklJa3RkbWxZc25wMHR1VVFZOXFwMHpGazloTjFGUTdfLVg0Q0RHaDl5d1ZfS3lCZHVFcl9nblYxWTI3aWJBbjdMVGh3V2ZKdm40RXozOXFSX25Udjhkdk5BZGYzMDhhd0pncXRCWTdZN3V1SzNIZUcxN2J3TG5vTHJWb2prcE5qbXlDOFRaUjQxSEplaFU4ZW01dWJFb09tSF9OYkJrNGJsRmc2RUU1S3VoZko0VHR3UWtCQ0dnVVlvWGhMSUVpdUZveTZtc3FhVHJ2WmJwaGJndVhPYUY1OHZRUTJQeDIzM3Z1QnFpM1lOZ0R5NHlJemdOMzQzNS1Hem1zZExpLUNYNFEifQ[0m
+[36m
+Connecting client-t-dc907e36 to ume[0m
+[32mclient-t-dc907e36 is connected to ume[0m
+[33mConsumer callback: http://host.docker.internal:1607/dsp/current[0m
+[36m
+Step 2 · Requesting the catalog of ume[0m
+[32mCatalog returned 1 dataset(s)[0m
+[36m
+Step 3 · Contract negotiation[0m
+[32m  1/8 REQUESTED  consumerPid=urn:consumer-pid:cda758f7-c028-4ea3-a747-2da9ab7870e8 providerPid=urn:provider-pid:d654cd03-2e22-4b60-8774-2974d3cfb0b9[0m
+[32m  2/8 OFFERED    (provider)[0m
+[32m  3/8 REQUESTED  (consumer)[0m
+[32m  4/8 OFFERED    (provider, final terms)[0m
+[32m  5/8 ACCEPTED   (consumer)[0m
+[32m  6/8 AGREED     (provider)[0m
+[32m  7/8 VERIFIED   (consumer)[0m
+[32m  8/8 FINALIZED  agreement=urn:agreement:3922d3be-79d0-4472-ad5d-795420062b8c[0m
+[32m  REQUESTED  consumerPid=urn:consumer-pid:8a87aac2-27d7-49ac-96f9-b76bd8674d4b providerPid=urn:provider-pid:e7d16d7f-9984-4f02-a1a4-f0f059a01965[0m
+[32m  STARTED    (provider)[0m

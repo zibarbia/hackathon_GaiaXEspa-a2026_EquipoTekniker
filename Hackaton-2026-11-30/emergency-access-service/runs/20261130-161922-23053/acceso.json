@@ -1,0 +1,58 @@
+{
+  "schema": "tekniker-access-request-v1",
+  "status": "READY",
+  "client_id": "Tekniker",
+  "created_at": "2026-11-30T15:19:52.551709+00:00",
+  "authorization": {
+    "mode": "MOCK_PROFILE_APPROVAL",
+    "approved": true
+  },
+  "client_profile": {
+    "client_type": "non_official",
+    "city": "Eibar",
+    "document_id": "Test"
+  },
+  "requested_datasets": [
+    "urn:dataset:84c040da-89fc-4e04-a545-08be7d3c2111"
+  ],
+  "access_scope": "ALL_DATASETS_ALLOWED_FOR_CLIENT_PROFILE",
+  "consumer_agent": "client-tekniker-6c439338",
+  "connector_url": "http://127.0.0.1:1606",
+  "connector_console_url": "http://127.0.0.1:1606/admin",
+  "consumer_docker_url": "http://host.docker.internal:1606",
+  "expires_at": null,
+  "datasets": [
+    {
+      "provider": "aemet",
+      "provider_label": "AEMET simulado",
+      "dataset_id": "urn:dataset:84c040da-89fc-4e04-a545-08be7d3c2111",
+      "title": "AEMET Weather Observations",
+      "label": "Meteorología y condiciones del territorio",
+      "data_url": "http://127.0.0.1:1601/dataplane/proxy/urn:dataplane-transfer:ed1b9de6-03ff-4a1f-9ab3-967df9f260fa",
+      "agreement_id": "urn:agreement:2eabfc2a-9d5a-4db7-8e24-4f5a75aad8ab",
+      "transfer_ids": {
+        "consumerPid": "urn:consumer-pid:d0b06e7d-4c6e-4420-a94d-e4cbd325a83b",
+        "providerPid": "urn:provider-pid:48e6bd08-a4c4-4c95-a99a-385fa977fbeb"
+      },
+      "records_received": 3,
+      "provider_url": "http://127.0.0.1:1601",
+      "provider_docker_url": "http://host.docker.internal:1601"
+    },
+    {
+      "provider": "ume",
+      "provider_label": "UME simulada",
+      "dataset_id": "urn:dataset:1ff1121c-74ab-435a-9e00-d688ac784f55",
+      "title": "UME Wildfire Incidents",
+      "label": "Incidentes de incendio y recursos desplegados",
+      "data_url": "http://127.0.0.1:1602/dataplane/proxy/urn:dataplane-transfer:8e31ba88-bc83-4de9-ba07-0908345d6bfd",
+      "agreement_id": "urn:agreement:711fc159-5e2f-4d54-bf60-1832073979f9",
+      "transfer_ids": {
+        "consumerPid": "urn:consumer-pid:9ad52671-ffab-418d-9912-7cf3a074b9c2",
+        "providerPid": "urn:provider-pid:8f50586c-d1bd-4748-96c2-9a19a53a7b3f"
+      },
+      "records_received": 2,
+      "provider_url": "http://127.0.0.1:1602",
+      "provider_docker_url": "http://host.docker.internal:1602"
+    }
+  ]
+}

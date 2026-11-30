@@ -1,0 +1,59 @@
+{
+  "schema": "tekniker-access-request-v1",
+  "status": "READY",
+  "client_id": "T",
+  "created_at": "2026-11-30T15:29:36.312745+00:00",
+  "authorization": {
+    "mode": "MOCK_PROFILE_APPROVAL",
+    "approved": true
+  },
+  "client_profile": {
+    "client_type": "non_official",
+    "city": "A",
+    "document_id": "A"
+  },
+  "requested_datasets": [
+    "urn:dataset:84c040da-89fc-4e04-a545-08be7d3c2111",
+    "urn:dataset:1ff1121c-74ab-435a-9e00-d688ac784f55"
+  ],
+  "access_scope": "ALL_DATASETS_ALLOWED_FOR_CLIENT_PROFILE",
+  "consumer_agent": "client-t-dc907e36",
+  "connector_url": "http://127.0.0.1:1607",
+  "connector_console_url": "http://127.0.0.1:1607/admin",
+  "consumer_docker_url": "http://host.docker.internal:1607",
+  "expires_at": null,
+  "datasets": [
+    {
+      "provider": "aemet",
+      "provider_label": "AEMET simulado",
+      "dataset_id": "urn:dataset:84c040da-89fc-4e04-a545-08be7d3c2111",
+      "title": "AEMET Weather Observations",
+      "label": "Meteorología y condiciones del territorio",
+      "data_url": "http://127.0.0.1:1601/dataplane/proxy/urn:dataplane-transfer:bff9cb78-232b-45e7-a19d-4a5c428847f2",
+      "agreement_id": "urn:agreement:668ca51a-a7b6-4afe-a4fd-e906678e9132",
+      "transfer_ids": {
+        "consumerPid": "urn:consumer-pid:db0b32a1-c537-40d7-9832-1ab10b4fd02d",
+        "providerPid": "urn:provider-pid:2ca7f5b4-b821-438b-8b48-5e5d27187265"
+      },
+      "records_received": 3,
+      "provider_url": "http://127.0.0.1:1601",
+      "provider_docker_url": "http://host.docker.internal:1601"
+    },
+    {
+      "provider": "ume",
+      "provider_label": "UME simulada",
+      "dataset_id": "urn:dataset:1ff1121c-74ab-435a-9e00-d688ac784f55",
+      "title": "UME Wildfire Incidents",
+      "label": "Incidentes de incendio y recursos desplegados",
+      "data_url": "http://127.0.0.1:1602/dataplane/proxy/urn:dataplane-transfer:c8256be8-29fb-4ea5-83a0-02a603db4899",
+      "agreement_id": "urn:agreement:3922d3be-79d0-4472-ad5d-795420062b8c",
+      "transfer_ids": {
+        "consumerPid": "urn:consumer-pid:8a87aac2-27d7-49ac-96f9-b76bd8674d4b",
+        "providerPid": "urn:provider-pid:e7d16d7f-9984-4f02-a1a4-f0f059a01965"
+      },
+      "records_received": 2,
+      "provider_url": "http://127.0.0.1:1602",
+      "provider_docker_url": "http://host.docker.internal:1602"
+    }
+  ]
+}

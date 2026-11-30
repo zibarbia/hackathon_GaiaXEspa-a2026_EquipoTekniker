@@ -1,0 +1,72 @@
+{
+  "schema": "tekniker-access-request-v1",
+  "status": "READY",
+  "client_id": "test",
+  "created_at": "2026-11-30T15:03:11.525470+00:00",
+  "authorization": {
+    "mode": "MOCK_PROFILE_APPROVAL",
+    "approved": true
+  },
+  "client_profile": {
+    "client_type": "official"
+  },
+  "requested_datasets": [
+    "urn:dataset:84c040da-89fc-4e04-a545-08be7d3c2111"
+  ],
+  "access_scope": "ALL_DATASETS_ALLOWED_FOR_CLIENT_PROFILE",
+  "consumer_agent": "client-test-a9f08884",
+  "connector_url": "http://127.0.0.1:1604",
+  "connector_console_url": "http://127.0.0.1:1604/admin",
+  "consumer_docker_url": "http://host.docker.internal:1604",
+  "expires_at": null,
+  "datasets": [
+    {
+      "provider": "aemet",
+      "provider_label": "AEMET simulado",
+      "dataset_id": "urn:dataset:84c040da-89fc-4e04-a545-08be7d3c2111",
+      "title": "AEMET Weather Observations",
+      "label": "Meteorología y condiciones del territorio",
+      "data_url": "http://127.0.0.1:1601/dataplane/proxy/urn:dataplane-transfer:45c464bd-3009-443a-8a37-ec176ca5ff29",
+      "agreement_id": "urn:agreement:9f19966f-8ba4-4e88-8790-a9aa5119c22b",
+      "transfer_ids": {
+        "consumerPid": "urn:consumer-pid:5b971377-4be9-48ea-b6b3-7f3cee48f925",
+        "providerPid": "urn:provider-pid:66bafcf8-0d5d-4b02-9261-6dbd3c31fe90"
+      },
+      "records_received": 3,
+      "provider_url": "http://127.0.0.1:1601",
+      "provider_docker_url": "http://host.docker.internal:1601"
+    },
+    {
+      "provider": "police",
+      "provider_label": "Policía simulada",
+      "dataset_id": "urn:dataset:b810d227-30dc-41dd-9973-e831a60ebd01",
+      "title": "Police Patrol Availability",
+      "label": "Ubicación y disponibilidad de patrullas · reservado",
+      "data_url": "http://127.0.0.1:1603/dataplane/proxy/urn:dataplane-transfer:27fa4a3c-7f0f-4da4-a8ca-b1254012a0bc",
+      "agreement_id": "urn:agreement:a8be4446-8c54-42b5-bce7-0a3499d4829d",
+      "transfer_ids": {
+        "consumerPid": "urn:consumer-pid:fcbce0f4-8758-40a8-a2d1-82bf152cf862",
+        "providerPid": "urn:provider-pid:5c022bdf-4ac5-4f01-9ef8-ddf733dae964"
+      },
+      "records_received": 2,
+      "provider_url": "http://127.0.0.1:1603",
+      "provider_docker_url": "http://host.docker.internal:1603"
+    },
+    {
+      "provider": "ume",
+      "provider_label": "UME simulada",
+      "dataset_id": "urn:dataset:1ff1121c-74ab-435a-9e00-d688ac784f55",
+      "title": "UME Wildfire Incidents",
+      "label": "Incidentes de incendio y recursos desplegados",
+      "data_url": "http://127.0.0.1:1602/dataplane/proxy/urn:dataplane-transfer:abb04c32-ffa4-497b-a6ed-4f0665c6081b",
+      "agreement_id": "urn:agreement:60f815df-fad5-4564-9432-a0d5bef9569c",
+      "transfer_ids": {
+        "consumerPid": "urn:consumer-pid:acf0bb08-d975-4734-be1e-3a8868116c46",
+        "providerPid": "urn:provider-pid:4eadea90-de62-4e8c-8305-1df8628b48be"
+      },
+      "records_received": 2,
+      "provider_url": "http://127.0.0.1:1602",
+      "provider_docker_url": "http://host.docker.internal:1602"
+    }
+  ]
+}

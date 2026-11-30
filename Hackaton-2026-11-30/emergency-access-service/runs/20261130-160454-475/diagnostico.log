@@ -1,0 +1,401 @@
+
+[2026-11-30T15:04:54.186243+00:00] CLI emergency --help
+usage: eunomia emergency [-h] <action> ...
+
+positional arguments:
+  <action>
+    up        Start AEMET and UME backends
+    down      Remove emergency backends
+    publish   Publish provider datasets
+
+optional arguments:
+  -h, --help  show this help message and exit
+
+[2026-11-30T15:04:54.413713+00:00] CLI up authority
+
+Starting authority authority (project eunomia-authority)
+ Container eunomia-authority-db Running 
+ Container eunomia-authority-wallet Running 
+ Container eunomia-authority Running 
+ Container eunomia-authority-db Waiting 
+ Container eunomia-authority-db Waiting 
+ Container eunomia-authority-db Healthy 
+ Container eunomia-authority-wallet-setup Starting 
+ Container eunomia-authority-db Healthy 
+ Container eunomia-authority-setup Starting 
+ Container eunomia-authority-wallet-setup Started 
+ Container eunomia-authority-wallet-setup Waiting 
+ Container eunomia-authority-setup Started 
+ Container eunomia-authority-wallet-setup Exited 
+ Container eunomia-authority-wallet Waiting 
+ Container eunomia-authority-setup Waiting 
+ Container eunomia-authority-setup Exited 
+ Container eunomia-authority-wallet Healthy 
+ Container eunomia-authority-wallet Waiting 
+ Container eunomia-authority-setup Waiting 
+ Container eunomia-authority Waiting 
+ Container eunomia-authority-db Waiting 
+ Container eunomia-authority-wallet-setup Waiting 
+ Container eunomia-authority-setup Exited 
+ Container eunomia-authority-wallet-setup Exited 
+ Container eunomia-authority-wallet Healthy 
+ Container eunomia-authority-db Healthy 
+ Container eunomia-authority Healthy 
+authority is ready
+
+Authority 'authority':
+  Console          http://127.0.0.1:1600/admin
+  API              http://127.0.0.1:1600/api/v1
+  From containers  http://host.docker.internal:1600
+  Postgres         127.0.0.1:15400
+  Logs             eunomia logs authority
+
+1 instance(s) up. See them all with: eunomia ls
+
+[2026-11-30T15:04:59.374695+00:00] CLI emergency up
+ Container aemet-backend Running 
+ Container ume-backend Running 
+ Container ume-backend Waiting 
+ Container aemet-backend Waiting 
+ Container ume-backend Healthy 
+ Container aemet-backend Healthy 
+
+[2026-11-30T15:05:00.856428+00:00] CLI patrols up
+ Container service-patrols-backend-1 Running 
+ Container service-patrols-backend-1 Waiting 
+ Container service-patrols-backend-1 Healthy 
+
+[2026-11-30T15:05:02.294781+00:00] CLI up aemet
+
+Starting agent aemet (project eunomia-aemet)
+ Container eunomia-aemet-redis Running 
+ Container eunomia-aemet-db Running 
+ Container eunomia-aemet-wallet Running 
+ Container eunomia-aemet Running 
+ Container eunomia-aemet-db Waiting 
+ Container eunomia-aemet-db Waiting 
+ Container eunomia-aemet-db Healthy 
+ Container eunomia-aemet-wallet-setup Starting 
+ Container eunomia-aemet-db Healthy 
+ Container eunomia-aemet-setup Starting 
+ Container eunomia-aemet-setup Started 
+ Container eunomia-aemet-wallet-setup Started 
+ Container eunomia-aemet-wallet-setup Waiting 
+ Container eunomia-aemet-wallet-setup Exited 
+ Container eunomia-aemet-setup Waiting 
+ Container eunomia-aemet-db Waiting 
+ Container eunomia-aemet-wallet Waiting 
+ Container eunomia-aemet-db Healthy 
+ Container eunomia-aemet-setup Exited 
+ Container eunomia-aemet-wallet Healthy 
+ Container eunomia-aemet-setup Waiting 
+ Container eunomia-aemet Waiting 
+ Container eunomia-aemet-db Waiting 
+ Container eunomia-aemet-redis Waiting 
+ Container eunomia-aemet-wallet-setup Waiting 
+ Container eunomia-aemet-wallet Waiting 
+ Container eunomia-aemet-wallet-setup Exited 
+ Container eunomia-aemet-setup Exited 
+ Container eunomia-aemet-redis Healthy 
+ Container eunomia-aemet-db Healthy 
+ Container eunomia-aemet Healthy 
+ Container eunomia-aemet-wallet Healthy 
+aemet is ready
+
+Agent 'aemet':
+  Console          http://127.0.0.1:1601/admin   (eunomia / eunomia)
+  API              http://127.0.0.1:1601/api/v1
+  From containers  http://host.docker.internal:1601
+  Postgres         127.0.0.1:15401
+  Logs             eunomia logs aemet
+
+1 instance(s) up. See them all with: eunomia ls
+
+[2026-11-30T15:05:06.738524+00:00] CLI onboard aemet --authority authority
+
+Linking wallets
+Wallets linked: authority, aemet
+
+Registering aemet with authority
+aemet already holds DataSpaceParticipant_jwt_vc_json, skipping
+
+Gaia-X credentials for aemet from authority
+aemet already holds gx_LabelCredential_jwt_vc_json, skipping
+
+aemet is onboarded with authority
+
+[2026-11-30T15:05:06.904750+00:00] CLI emergency publish aemet
+Dataset already exists in aemet
+
+[2026-11-30T15:05:07.021301+00:00] CLI up ume
+
+Starting agent ume (project eunomia-ume)
+ Container eunomia-ume-redis Running 
+ Container eunomia-ume-db Running 
+ Container eunomia-ume-wallet Running 
+ Container eunomia-ume Running 
+ Container eunomia-ume-db Waiting 
+ Container eunomia-ume-db Waiting 
+ Container eunomia-ume-db Healthy 
+ Container eunomia-ume-setup Starting 
+ Container eunomia-ume-db Healthy 
+ Container eunomia-ume-wallet-setup Starting 
+ Container eunomia-ume-wallet-setup Started 
+ Container eunomia-ume-wallet-setup Waiting 
+ Container eunomia-ume-setup Started 
+ Container eunomia-ume-wallet-setup Exited 
+ Container eunomia-ume-wallet Waiting 
+ Container eunomia-ume-setup Waiting 
+ Container eunomia-ume-db Waiting 
+ Container eunomia-ume-setup Exited 
+ Container eunomia-ume-db Healthy 
+ Container eunomia-ume-wallet Healthy 
+ Container eunomia-ume-wallet-setup Waiting 
+ Container eunomia-ume-wallet Waiting 
+ Container eunomia-ume-setup Waiting 
+ Container eunomia-ume Waiting 
+ Container eunomia-ume-db Waiting 
+ Container eunomia-ume-redis Waiting 
+ Container eunomia-ume-wallet Healthy 
+ Container eunomia-ume-redis Healthy 
+ Container eunomia-ume-setup Exited 
+ Container eunomia-ume-wallet-setup Exited 
+ Container eunomia-ume Healthy 
+ Container eunomia-ume-db Healthy 
+ume is ready
+
+Agent 'ume':
+  Console          http://127.0.0.1:1602/admin   (eunomia / eunomia)
+  API              http://127.0.0.1:1602/api/v1
+  From containers  http://host.docker.internal:1602
+  Postgres         127.0.0.1:15402
+  Logs             eunomia logs ume
+
+1 instance(s) up. See them all with: eunomia ls
+
+[2026-11-30T15:05:10.810129+00:00] CLI onboard ume --authority authority
+
+Linking wallets
+Wallets linked: authority, ume
+
+Registering ume with authority
+ume already holds DataSpaceParticipant_jwt_vc_json, skipping
+
+Gaia-X credentials for ume from authority
+ume already holds gx_LabelCredential_jwt_vc_json, skipping
+
+ume is onboarded with authority
+
+[2026-11-30T15:05:11.026568+00:00] CLI emergency publish ume
+Dataset already exists in ume
+
+[2026-11-30T15:05:11.195796+00:00] CLI up police
+
+Starting agent police (project eunomia-police)
+ Container eunomia-police-db Running 
+ Container eunomia-police-redis Running 
+ Container eunomia-police-wallet Running 
+ Container eunomia-police Running 
+ Container eunomia-police-db Waiting 
+ Container eunomia-police-db Waiting 
+ Container eunomia-police-db Healthy 
+ Container eunomia-police-wallet-setup Starting 
+ Container eunomia-police-db Healthy 
+ Container eunomia-police-setup Starting 
+ Container eunomia-police-setup Started 
+ Container eunomia-police-wallet-setup Started 
+ Container eunomia-police-wallet-setup Waiting 
+ Container eunomia-police-wallet-setup Exited 
+ Container eunomia-police-wallet Waiting 
+ Container eunomia-police-setup Waiting 
+ Container eunomia-police-db Waiting 
+ Container eunomia-police-setup Exited 
+ Container eunomia-police-db Healthy 
+ Container eunomia-police-wallet Healthy 
+ Container eunomia-police-setup Waiting 
+ Container eunomia-police Waiting 
+ Container eunomia-police-db Waiting 
+ Container eunomia-police-redis Waiting 
+ Container eunomia-police-wallet-setup Waiting 
+ Container eunomia-police-wallet Waiting 
+ Container eunomia-police-wallet Healthy 
+ Container eunomia-police-db Healthy 
+ Container eunomia-police-redis Healthy 
+ Container eunomia-police-wallet-setup Exited 
+ Container eunomia-police Healthy 
+ Container eunomia-police-setup Exited 
+police is ready
+
+Agent 'police':
+  Console          http://127.0.0.1:1603/admin   (eunomia / eunomia)
+  API              http://127.0.0.1:1603/api/v1
+  From containers  http://host.docker.internal:1603
+  Postgres         127.0.0.1:15403
+  Logs             eunomia logs police
+
+1 instance(s) up. See them all with: eunomia ls
+
+[2026-11-30T15:05:15.175367+00:00] CLI onboard police --authority authority
+
+Linking wallets
+Wallets linked: authority, police
+
+Registering police with authority
+police already holds DataSpaceParticipant_jwt_vc_json, skipping
+
+Gaia-X credentials for police from authority
+police already holds gx_LabelCredential_jwt_vc_json, skipping
+
+police is onboarded with authority
+
+[2026-11-30T15:05:15.391491+00:00] CLI patrols publish police
+Dataset already exists in police
+
+[2026-11-30T15:05:15.557317+00:00] CLI status
+NAME                  KIND             WHERE  URL                    ADMIN                        STATE
+aemet                 agent            local  http://127.0.0.1:1601  http://127.0.0.1:1601/admin  running (healthy)
+authority             authority (eco)  local  http://127.0.0.1:1600  http://127.0.0.1:1600/admin  running (healthy)
+client-test-a9f08884  agent            local  http://127.0.0.1:1604  http://127.0.0.1:1604/admin  running (healthy)
+police                agent            local  http://127.0.0.1:1603  http://127.0.0.1:1603/admin  running (healthy)
+ume                   agent            local  http://127.0.0.1:1602  http://127.0.0.1:1602/admin  running (healthy)
+
+demo factory (demo extension): not running (eunomia demo up)
+AEMET and UME simulated backends (emergency extension): running
+Simulated police patrol data (patrols extension): running
+
+[2026-11-30T15:05:16.442623+00:00] CLI catalog show aemet
+urn:dataset:84c040da-89fc-4e04-a545-08be7d3c2111  AEMET Weather Observations
+    HTTP_PULL  urn:distribution:683b949e-42bc-4f80-8066-4df2fe2025e4  -> urn:connector-instance:1142f0f2-3e0d-4dc8-aae8-08d5fdf5f8ba
+
+[2026-11-30T15:05:16.619285+00:00] CLI catalog show police
+urn:dataset:b810d227-30dc-41dd-9973-e831a60ebd01  Police Patrol Availability
+    HTTP_PULL  urn:distribution:e4f9dc9a-6705-4e56-a51c-f3054597d6d8  -> urn:connector-instance:b471101e-b91c-4803-bd48-f6525ea4c7cf
+
+[2026-11-30T15:05:16.792486+00:00] CLI catalog show ume
+urn:dataset:1ff1121c-74ab-435a-9e00-d688ac784f55  UME Wildfire Incidents
+    HTTP_PULL  urn:distribution:8e8b4a17-6591-40a8-a2d4-6ae356f03741  -> urn:connector-instance:e92c735a-f599-46dc-a7cd-bc47fdf3cac8
+
+[2026-11-30T15:05:38.651624+00:00] CLI agent add client-test-74190979 --authority authority
+
+Creating agent 'client-test-74190979': HTTP 1605, Postgres 15405
+
+Starting agent client-test-74190979 (project eunomia-client-test-74190979)
+ Network eunomia-client-test-74190979_default Creating 
+ Network eunomia-client-test-74190979_default Created 
+ Volume eunomia-client-test-74190979_db-data Creating 
+ Volume eunomia-client-test-74190979_db-data Created 
+ Container eunomia-client-test-74190979-redis Creating 
+ Container eunomia-client-test-74190979-db Creating 
+ Container eunomia-client-test-74190979-redis Created 
+ Container eunomia-client-test-74190979-db Created 
+ Container eunomia-client-test-74190979-wallet-setup Creating 
+ Container eunomia-client-test-74190979-setup Creating 
+ Container eunomia-client-test-74190979-wallet-setup Created 
+ Container eunomia-client-test-74190979-wallet Creating 
+ Container eunomia-client-test-74190979-setup Created 
+ Container eunomia-client-test-74190979-wallet Created 
+ Container eunomia-client-test-74190979 Creating 
+ Container eunomia-client-test-74190979 Created 
+ Container eunomia-client-test-74190979-redis Starting 
+ Container eunomia-client-test-74190979-db Starting 
+ Container eunomia-client-test-74190979-redis Started 
+ Container eunomia-client-test-74190979-db Started 
+ Container eunomia-client-test-74190979-db Waiting 
+ Container eunomia-client-test-74190979-db Waiting 
+ Container eunomia-client-test-74190979-db Healthy 
+ Container eunomia-client-test-74190979-setup Starting 
+ Container eunomia-client-test-74190979-db Healthy 
+ Container eunomia-client-test-74190979-wallet-setup Starting 
+ Container eunomia-client-test-74190979-wallet-setup Started 
+ Container eunomia-client-test-74190979-wallet-setup Waiting 
+ Container eunomia-client-test-74190979-setup Started 
+ Container eunomia-client-test-74190979-wallet-setup Exited 
+ Container eunomia-client-test-74190979-wallet Starting 
+ Container eunomia-client-test-74190979-wallet Started 
+ Container eunomia-client-test-74190979-wallet Waiting 
+ Container eunomia-client-test-74190979-setup Waiting 
+ Container eunomia-client-test-74190979-db Waiting 
+ Container eunomia-client-test-74190979-setup Exited 
+ Container eunomia-client-test-74190979-db Healthy 
+ Container eunomia-client-test-74190979-wallet Healthy 
+ Container eunomia-client-test-74190979 Starting 
+ Container eunomia-client-test-74190979 Started 
+ Container eunomia-client-test-74190979-db Waiting 
+ Container eunomia-client-test-74190979-redis Waiting 
+ Container eunomia-client-test-74190979-wallet-setup Waiting 
+ Container eunomia-client-test-74190979-wallet Waiting 
+ Container eunomia-client-test-74190979-setup Waiting 
+ Container eunomia-client-test-74190979 Waiting 
+ Container eunomia-client-test-74190979-redis Healthy 
+ Container eunomia-client-test-74190979-db Healthy 
+ Container eunomia-client-test-74190979-setup Exited 
+ Container eunomia-client-test-74190979-wallet Healthy 
+ Container eunomia-client-test-74190979-wallet-setup Exited 
+ Container eunomia-client-test-74190979 Healthy 
+client-test-74190979 is ready
+
+Agent 'client-test-74190979':
+  Console          http://127.0.0.1:1605/admin   (eunomia / eunomia)
+  API              http://127.0.0.1:1605/api/v1
+  From containers  http://host.docker.internal:1605
+  Postgres         127.0.0.1:15405
+  Logs             eunomia logs client-test-74190979
+
+Linking wallets
+Wallets linked: authority, client-test-74190979
+
+Registering client-test-74190979 with authority
+client-test-74190979 holds DataSpaceParticipant_jwt_vc_json
+
+Gaia-X credentials for client-test-74190979 from authority
+client-test-74190979 holds gx_VatId_jwt_vc_json
+Generating the self-attested Gaia-X VCs
+client-test-74190979 holds gx_LabelCredential_jwt_vc_json
+
+client-test-74190979 is onboarded with authority
+[36m
+Step 1 · client-test-74190979 (consumer) and aemet (provider)[0m
+[33mclient-test-74190979 DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJzVFhycVFTREJsRlFUaEdkTVRIdFFBeWN0UXBDaG1vbVdQSzg1dEVfb0NFRkE0aTFCSDN0aTRFVWxVLXNrOXgwWDJTTFpVOG9vTmVaN212NGhQSHZGWXlkOG10MnJ0UU01ajVUaGRIdHBieUFRRWZwVkVmZDRPc2F4aDFWXy1LdklscG04T3h0Yk1hTDVGZ2hieUYxQldWak1KY0N6bjJLMHYxazRnRjNGejcyRG5jcFdCWkFRUi1YeFAtQ2ZOSWZZQS1nM1YtSGY5M2xaSXZDR2t2c2tGN01KU2lRbkw0LUJfbk1pZ0h3ekhRMkJKTzZ0a043bnluakE4QXZFSDhPNXhLMS1Tb0Fua1h4WmtCZm9xYWV2eWVJOElsYWM5U3phUnlCUE5fWnNTOVpfYzZFUmw4SVRyd1hnMTZJR1ltd3J3UEFEY1ROZV9TU1pjMlJRVThxVXcifQ[0m
+[33maemet     DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJrdW0yZWpici1kdDBrNFRpRjY5a0cxejB5bHZEYmRHQktLMld2QWVaM1JfVWxTTjBIcDZRX1FvWmp6UzBQVFNUVUE4bUZwSTM2RmdHU19kV3VsaUNrUXlSSDU3TGxUeTJwbUJqUW02VmdJOUdnZlU3UFhweGVyaGdBVVNvQjB4MUpwc19lckNnajlTbE8talp4dVFBanA1WjdjQVgtci1RNGdzMl9FcF9LMUtlVzlzQVVVSnZmZUhiLTBIb1JYMHhvbDN1Slg1QURBWW4wUDRSMjBZR1BWSFJpQ3RLb3FmSkVzdEJkT2JhWC1ZNVhZR29YenAycDVKaDJWSDVHaDgzR29UenNVWHA1MUJwbm5zeEpMNnlKeE5kcVNsemJxRlJEU19mZThMWllwTHVxeUhick5aNDFlVVhQM05tcjZGQlpOZmdOUFN4WjJjb0hDZUFrVmJiZFEifQ[0m
+[36m
+Connecting client-test-74190979 to aemet[0m
+[32mclient-test-74190979 is connected to aemet[0m
+[33mConsumer callback: http://host.docker.internal:1605/dsp/current[0m
+[36m
+Step 2 · Requesting the catalog of aemet[0m
+[32mCatalog returned 1 dataset(s)[0m
+[36m
+Step 3 · Contract negotiation[0m
+[32m  1/8 REQUESTED  consumerPid=urn:consumer-pid:c7635ce8-224c-4718-af54-77e4a9052418 providerPid=urn:provider-pid:ddd648d9-09b7-4e8e-baf8-688732db4e96[0m
+[32m  2/8 OFFERED    (provider)[0m
+[32m  3/8 REQUESTED  (consumer)[0m
+[32m  4/8 OFFERED    (provider, final terms)[0m
+[32m  5/8 ACCEPTED   (consumer)[0m
+[32m  6/8 AGREED     (provider)[0m
+[32m  7/8 VERIFIED   (consumer)[0m
+[32m  8/8 FINALIZED  agreement=urn:agreement:8b63e592-2174-4ddb-8c30-a201a946d5d7[0m
+[32m  REQUESTED  consumerPid=urn:consumer-pid:aab3167a-2869-4113-afc2-4b0b1001bb03 providerPid=urn:provider-pid:9e41bbe1-ee38-479a-9f68-c1b6b73742ff[0m
+[32m  STARTED    (provider)[0m
+[36m
+Step 1 · client-test-74190979 (consumer) and ume (provider)[0m
+[33mclient-test-74190979 DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJzVFhycVFTREJsRlFUaEdkTVRIdFFBeWN0UXBDaG1vbVdQSzg1dEVfb0NFRkE0aTFCSDN0aTRFVWxVLXNrOXgwWDJTTFpVOG9vTmVaN212NGhQSHZGWXlkOG10MnJ0UU01ajVUaGRIdHBieUFRRWZwVkVmZDRPc2F4aDFWXy1LdklscG04T3h0Yk1hTDVGZ2hieUYxQldWak1KY0N6bjJLMHYxazRnRjNGejcyRG5jcFdCWkFRUi1YeFAtQ2ZOSWZZQS1nM1YtSGY5M2xaSXZDR2t2c2tGN01KU2lRbkw0LUJfbk1pZ0h3ekhRMkJKTzZ0a043bnluakE4QXZFSDhPNXhLMS1Tb0Fua1h4WmtCZm9xYWV2eWVJOElsYWM5U3phUnlCUE5fWnNTOVpfYzZFUmw4SVRyd1hnMTZJR1ltd3J3UEFEY1ROZV9TU1pjMlJRVThxVXcifQ[0m
+[33mume       DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJxVDJCdlhUT2FPaHFVcVdKNGlDYlQzbGcza2ZQUFZCd3I1T2RuWURSWHNQMDVuQzVhRXBPNlFtRWJVdzhnU2V4S2tGelIwb0RSdlpJamphcDZ4QklJa3RkbWxZc25wMHR1VVFZOXFwMHpGazloTjFGUTdfLVg0Q0RHaDl5d1ZfS3lCZHVFcl9nblYxWTI3aWJBbjdMVGh3V2ZKdm40RXozOXFSX25Udjhkdk5BZGYzMDhhd0pncXRCWTdZN3V1SzNIZUcxN2J3TG5vTHJWb2prcE5qbXlDOFRaUjQxSEplaFU4ZW01dWJFb09tSF9OYkJrNGJsRmc2RUU1S3VoZko0VHR3UWtCQ0dnVVlvWGhMSUVpdUZveTZtc3FhVHJ2WmJwaGJndVhPYUY1OHZRUTJQeDIzM3Z1QnFpM1lOZ0R5NHlJemdOMzQzNS1Hem1zZExpLUNYNFEifQ[0m
+[36m
+Connecting client-test-74190979 to ume[0m
+[32mclient-test-74190979 is connected to ume[0m
+[33mConsumer callback: http://host.docker.internal:1605/dsp/current[0m
+[36m
+Step 2 · Requesting the catalog of ume[0m
+[32mCatalog returned 1 dataset(s)[0m
+[36m
+Step 3 · Contract negotiation[0m
+[32m  1/8 REQUESTED  consumerPid=urn:consumer-pid:f20b9a65-4c7f-4e1e-b69b-2d238b6a67fd providerPid=urn:provider-pid:eed7201d-8e5d-4533-962b-a6e79fdf2d09[0m
+[32m  2/8 OFFERED    (provider)[0m
+[32m  3/8 REQUESTED  (consumer)[0m
+[32m  4/8 OFFERED    (provider, final terms)[0m
+[32m  5/8 ACCEPTED   (consumer)[0m
+[32m  6/8 AGREED     (provider)[0m
+[32m  7/8 VERIFIED   (consumer)[0m
+[32m  8/8 FINALIZED  agreement=urn:agreement:b00be737-77d6-4e6b-86e8-e74afeaeefbe[0m
+[32m  REQUESTED  consumerPid=urn:consumer-pid:7a7a4c58-6360-461e-a3b3-28a17b0f63fe providerPid=urn:provider-pid:542a53cf-3419-4fa9-9758-f1b5ae06715e[0m
+[32m  STARTED    (provider)[0m

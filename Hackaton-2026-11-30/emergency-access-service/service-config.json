@@ -1,0 +1,17 @@
+{
+  "authority": "authority",
+  "extension": "emergency",
+  "providers": ["aemet", "ume", "police"],
+  "provider_extensions": {"police": "patrols"},
+  "official_only_providers": ["police"],
+  "provider_labels": {
+    "aemet": "AEMET simulado",
+    "ume": "UME simulada",
+    "police": "Policía simulada"
+  },
+  "dataset_labels": {
+    "AEMET Weather Observations": "Meteorología y condiciones del territorio",
+    "UME Wildfire Incidents": "Incidentes de incendio y recursos desplegados",
+    "Police Patrol Availability": "Ubicación y disponibilidad de patrullas · reservado"
+  }
+}

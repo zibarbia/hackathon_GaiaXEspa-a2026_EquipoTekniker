@@ -1,0 +1,150 @@
+
+[2026-11-30T15:07:25.869954+00:00] CLI status
+NAME                  KIND             WHERE  URL                    ADMIN                        STATE
+aemet                 agent            local  http://127.0.0.1:1601  http://127.0.0.1:1601/admin  running (healthy)
+authority             authority (eco)  local  http://127.0.0.1:1600  http://127.0.0.1:1600/admin  running (healthy)
+client-test-74190979  agent            local  http://127.0.0.1:1605  http://127.0.0.1:1605/admin  running (healthy)
+client-test-a9f08884  agent            local  http://127.0.0.1:1604  http://127.0.0.1:1604/admin  running (healthy)
+police                agent            local  http://127.0.0.1:1603  http://127.0.0.1:1603/admin  running (healthy)
+ume                   agent            local  http://127.0.0.1:1602  http://127.0.0.1:1602/admin  running (healthy)
+
+demo factory (demo extension): not running (eunomia demo up)
+AEMET and UME simulated backends (emergency extension): running
+Simulated police patrol data (patrols extension): running
+
+[2026-11-30T15:07:27.065371+00:00] CLI catalog show aemet
+urn:dataset:84c040da-89fc-4e04-a545-08be7d3c2111  AEMET Weather Observations
+    HTTP_PULL  urn:distribution:683b949e-42bc-4f80-8066-4df2fe2025e4  -> urn:connector-instance:1142f0f2-3e0d-4dc8-aae8-08d5fdf5f8ba
+
+[2026-11-30T15:07:27.239343+00:00] CLI catalog show police
+urn:dataset:b810d227-30dc-41dd-9973-e831a60ebd01  Police Patrol Availability
+    HTTP_PULL  urn:distribution:e4f9dc9a-6705-4e56-a51c-f3054597d6d8  -> urn:connector-instance:b471101e-b91c-4803-bd48-f6525ea4c7cf
+
+[2026-11-30T15:07:27.412987+00:00] CLI catalog show ume
+urn:dataset:1ff1121c-74ab-435a-9e00-d688ac784f55  UME Wildfire Incidents
+    HTTP_PULL  urn:distribution:8e8b4a17-6591-40a8-a2d4-6ae356f03741  -> urn:connector-instance:e92c735a-f599-46dc-a7cd-bc47fdf3cac8
+
+[2026-11-30T15:07:54.684661+00:00] CLI agent add client-tekniker-6c439338 --authority authority
+
+Creating agent 'client-tekniker-6c439338': HTTP 1606, Postgres 15406
+
+Starting agent client-tekniker-6c439338 (project eunomia-client-tekniker-6c439338)
+ Network eunomia-client-tekniker-6c439338_default Creating 
+ Network eunomia-client-tekniker-6c439338_default Created 
+ Volume eunomia-client-tekniker-6c439338_db-data Creating 
+ Volume eunomia-client-tekniker-6c439338_db-data Created 
+ Container eunomia-client-tekniker-6c439338-redis Creating 
+ Container eunomia-client-tekniker-6c439338-db Creating 
+ Container eunomia-client-tekniker-6c439338-redis Created 
+ Container eunomia-client-tekniker-6c439338-db Created 
+ Container eunomia-client-tekniker-6c439338-setup Creating 
+ Container eunomia-client-tekniker-6c439338-wallet-setup Creating 
+ Container eunomia-client-tekniker-6c439338-setup Created 
+ Container eunomia-client-tekniker-6c439338-wallet-setup Created 
+ Container eunomia-client-tekniker-6c439338-wallet Creating 
+ Container eunomia-client-tekniker-6c439338-wallet Created 
+ Container eunomia-client-tekniker-6c439338 Creating 
+ Container eunomia-client-tekniker-6c439338 Created 
+ Container eunomia-client-tekniker-6c439338-db Starting 
+ Container eunomia-client-tekniker-6c439338-redis Starting 
+ Container eunomia-client-tekniker-6c439338-redis Started 
+ Container eunomia-client-tekniker-6c439338-db Started 
+ Container eunomia-client-tekniker-6c439338-db Waiting 
+ Container eunomia-client-tekniker-6c439338-db Waiting 
+ Container eunomia-client-tekniker-6c439338-db Healthy 
+ Container eunomia-client-tekniker-6c439338-wallet-setup Starting 
+ Container eunomia-client-tekniker-6c439338-db Healthy 
+ Container eunomia-client-tekniker-6c439338-setup Starting 
+ Container eunomia-client-tekniker-6c439338-wallet-setup Started 
+ Container eunomia-client-tekniker-6c439338-wallet-setup Waiting 
+ Container eunomia-client-tekniker-6c439338-setup Started 
+ Container eunomia-client-tekniker-6c439338-wallet-setup Exited 
+ Container eunomia-client-tekniker-6c439338-wallet Starting 
+ Container eunomia-client-tekniker-6c439338-wallet Started 
+ Container eunomia-client-tekniker-6c439338-wallet Waiting 
+ Container eunomia-client-tekniker-6c439338-setup Waiting 
+ Container eunomia-client-tekniker-6c439338-db Waiting 
+ Container eunomia-client-tekniker-6c439338-setup Exited 
+ Container eunomia-client-tekniker-6c439338-db Healthy 
+ Container eunomia-client-tekniker-6c439338-wallet Healthy 
+ Container eunomia-client-tekniker-6c439338 Starting 
+ Container eunomia-client-tekniker-6c439338 Started 
+ Container eunomia-client-tekniker-6c439338-setup Waiting 
+ Container eunomia-client-tekniker-6c439338 Waiting 
+ Container eunomia-client-tekniker-6c439338-db Waiting 
+ Container eunomia-client-tekniker-6c439338-redis Waiting 
+ Container eunomia-client-tekniker-6c439338-wallet-setup Waiting 
+ Container eunomia-client-tekniker-6c439338-wallet Waiting 
+ Container eunomia-client-tekniker-6c439338-setup Exited 
+ Container eunomia-client-tekniker-6c439338-db Healthy 
+ Container eunomia-client-tekniker-6c439338-wallet-setup Exited 
+ Container eunomia-client-tekniker-6c439338-redis Healthy 
+ Container eunomia-client-tekniker-6c439338-wallet Healthy 
+ Container eunomia-client-tekniker-6c439338 Healthy 
+client-tekniker-6c439338 is ready
+
+Agent 'client-tekniker-6c439338':
+  Console          http://127.0.0.1:1606/admin   (eunomia / eunomia)
+  API              http://127.0.0.1:1606/api/v1
+  From containers  http://host.docker.internal:1606
+  Postgres         127.0.0.1:15406
+  Logs             eunomia logs client-tekniker-6c439338
+
+Linking wallets
+Wallets linked: authority, client-tekniker-6c439338
+
+Registering client-tekniker-6c439338 with authority
+client-tekniker-6c439338 holds DataSpaceParticipant_jwt_vc_json
+
+Gaia-X credentials for client-tekniker-6c439338 from authority
+client-tekniker-6c439338 holds gx_VatId_jwt_vc_json
+Generating the self-attested Gaia-X VCs
+client-tekniker-6c439338 holds gx_LabelCredential_jwt_vc_json
+
+client-tekniker-6c439338 is onboarded with authority
+[36m
+Step 1 · client-tekniker-6c439338 (consumer) and aemet (provider)[0m
+[33mclient-tekniker-6c439338 DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiIwbHlxN3kydmNSWHdJeVhEd3FZM1NPMXpmRDJ1X2FrTEhEWjVZNVZISTZsYnFMa21oV2FFdG5xZ2R2c0pMclV6Q1lLM0hoUDBDWUlqQWlVX2dCaURCX1FJWlJlV09QbGFRSWROV2FTUS1HZGtnM0pLMGNmWXpxYkdfSnVvZk5sS0FDTVVQY214WWtWamhpQS0tYmlCRWVZVFZWLVdmVml0N0g2dThyTzhPR05TQVUybEc3TDZMUm1vRG9DWUhkN2t2RjltQ2lNdk9SQjBjb1VWalhoNlJXd2NrTHZ2SlFVdmVfLUF2RGpRVzBhbW9SazdHdmNjZ3dyTU0tQmtrTUxPYzgtanYwTWc1b0FtcmNEMHJybV8xVkZTQjVsMjlvUWtYVVNDcmE2S05rdkNUM0JoZnZaTzlYai05bzV3UlU0Sm5acXdIWldwOS05anlwLUNuazAtdFEifQ[0m
+[33maemet     DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJrdW0yZWpici1kdDBrNFRpRjY5a0cxejB5bHZEYmRHQktLMld2QWVaM1JfVWxTTjBIcDZRX1FvWmp6UzBQVFNUVUE4bUZwSTM2RmdHU19kV3VsaUNrUXlSSDU3TGxUeTJwbUJqUW02VmdJOUdnZlU3UFhweGVyaGdBVVNvQjB4MUpwc19lckNnajlTbE8talp4dVFBanA1WjdjQVgtci1RNGdzMl9FcF9LMUtlVzlzQVVVSnZmZUhiLTBIb1JYMHhvbDN1Slg1QURBWW4wUDRSMjBZR1BWSFJpQ3RLb3FmSkVzdEJkT2JhWC1ZNVhZR29YenAycDVKaDJWSDVHaDgzR29UenNVWHA1MUJwbm5zeEpMNnlKeE5kcVNsemJxRlJEU19mZThMWllwTHVxeUhick5aNDFlVVhQM05tcjZGQlpOZmdOUFN4WjJjb0hDZUFrVmJiZFEifQ[0m
+[36m
+Connecting client-tekniker-6c439338 to aemet[0m
+[32mclient-tekniker-6c439338 is connected to aemet[0m
+[33mConsumer callback: http://host.docker.internal:1606/dsp/current[0m
+[36m
+Step 2 · Requesting the catalog of aemet[0m
+[32mCatalog returned 1 dataset(s)[0m
+[36m
+Step 3 · Contract negotiation[0m
+[32m  1/8 REQUESTED  consumerPid=urn:consumer-pid:d9a24cfa-5337-47ce-9d67-d89e24936a80 providerPid=urn:provider-pid:c1ff33bb-f54f-42b0-a687-e35137ac9ecf[0m
+[32m  2/8 OFFERED    (provider)[0m
+[32m  3/8 REQUESTED  (consumer)[0m
+[32m  4/8 OFFERED    (provider, final terms)[0m
+[32m  5/8 ACCEPTED   (consumer)[0m
+[32m  6/8 AGREED     (provider)[0m
+[32m  7/8 VERIFIED   (consumer)[0m
+[32m  8/8 FINALIZED  agreement=urn:agreement:08f1f357-f1d4-405d-bc46-394f56d5833d[0m
+[32m  REQUESTED  consumerPid=urn:consumer-pid:a173271b-b858-4cf7-be46-b3c6dcfb78fe providerPid=urn:provider-pid:8fb2b49c-d612-406e-9e9a-8ad0a203883d[0m
+[32m  STARTED    (provider)[0m
+[36m
+Step 1 · client-tekniker-6c439338 (consumer) and ume (provider)[0m
+[33mclient-tekniker-6c439338 DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiIwbHlxN3kydmNSWHdJeVhEd3FZM1NPMXpmRDJ1X2FrTEhEWjVZNVZISTZsYnFMa21oV2FFdG5xZ2R2c0pMclV6Q1lLM0hoUDBDWUlqQWlVX2dCaURCX1FJWlJlV09QbGFRSWROV2FTUS1HZGtnM0pLMGNmWXpxYkdfSnVvZk5sS0FDTVVQY214WWtWamhpQS0tYmlCRWVZVFZWLVdmVml0N0g2dThyTzhPR05TQVUybEc3TDZMUm1vRG9DWUhkN2t2RjltQ2lNdk9SQjBjb1VWalhoNlJXd2NrTHZ2SlFVdmVfLUF2RGpRVzBhbW9SazdHdmNjZ3dyTU0tQmtrTUxPYzgtanYwTWc1b0FtcmNEMHJybV8xVkZTQjVsMjlvUWtYVVNDcmE2S05rdkNUM0JoZnZaTzlYai05bzV3UlU0Sm5acXdIWldwOS05anlwLUNuazAtdFEifQ[0m
+[33mume       DID: did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJxVDJCdlhUT2FPaHFVcVdKNGlDYlQzbGcza2ZQUFZCd3I1T2RuWURSWHNQMDVuQzVhRXBPNlFtRWJVdzhnU2V4S2tGelIwb0RSdlpJamphcDZ4QklJa3RkbWxZc25wMHR1VVFZOXFwMHpGazloTjFGUTdfLVg0Q0RHaDl5d1ZfS3lCZHVFcl9nblYxWTI3aWJBbjdMVGh3V2ZKdm40RXozOXFSX25Udjhkdk5BZGYzMDhhd0pncXRCWTdZN3V1SzNIZUcxN2J3TG5vTHJWb2prcE5qbXlDOFRaUjQxSEplaFU4ZW01dWJFb09tSF9OYkJrNGJsRmc2RUU1S3VoZko0VHR3UWtCQ0dnVVlvWGhMSUVpdUZveTZtc3FhVHJ2WmJwaGJndVhPYUY1OHZRUTJQeDIzM3Z1QnFpM1lOZ0R5NHlJemdOMzQzNS1Hem1zZExpLUNYNFEifQ[0m
+[36m
+Connecting client-tekniker-6c439338 to ume[0m
+[32mclient-tekniker-6c439338 is connected to ume[0m
+[33mConsumer callback: http://host.docker.internal:1606/dsp/current[0m
+[36m
+Step 2 · Requesting the catalog of ume[0m
+[32mCatalog returned 1 dataset(s)[0m
+[36m
+Step 3 · Contract negotiation[0m
+[32m  1/8 REQUESTED  consumerPid=urn:consumer-pid:d95e6811-a11b-421b-a7b3-4e349361a795 providerPid=urn:provider-pid:3d048c79-07d2-470c-813c-ec4881fe5c52[0m
+[32m  2/8 OFFERED    (provider)[0m
+[32m  3/8 REQUESTED  (consumer)[0m
+[32m  4/8 OFFERED    (provider, final terms)[0m
+[32m  5/8 ACCEPTED   (consumer)[0m
+[32m  6/8 AGREED     (provider)[0m
+[32m  7/8 VERIFIED   (consumer)[0m
+[32m  8/8 FINALIZED  agreement=urn:agreement:6c20e5b2-2e23-4f07-9c38-b810ece92e6f[0m
+[32m  REQUESTED  consumerPid=urn:consumer-pid:79d59efb-03c5-4688-a5bb-aa83d9fdc73d providerPid=urn:provider-pid:2b54d0cd-bd67-4df6-939f-f1736fb521df[0m
+[32m  STARTED    (provider)[0m

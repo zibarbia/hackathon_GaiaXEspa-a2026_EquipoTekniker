@@ -1,0 +1,82 @@
+
+[2026-11-30T14:47:11.983917+00:00] CLI emergency --help
+usage: eunomia emergency [-h] <action> ...
+
+positional arguments:
+  <action>
+    up        Start AEMET and UME backends
+    down      Remove emergency backends
+    publish   Publish provider datasets
+
+optional arguments:
+  -h, --help  show this help message and exit
+
+[2026-11-30T14:47:12.208634+00:00] CLI authority add authority
+
+Creating authority 'authority' (eco): HTTP 1600, Postgres 15400
+
+Starting authority authority (project eunomia-authority)
+ Network eunomia-authority_default Creating 
+ Network eunomia-authority_default Created 
+ Volume eunomia-authority_db-data Creating 
+ Volume eunomia-authority_db-data Created 
+ Container eunomia-authority-db Creating 
+ Container eunomia-authority-db Created 
+ Container eunomia-authority-wallet-setup Creating 
+ Container eunomia-authority-setup Creating 
+ Container eunomia-authority-setup Created 
+ Container eunomia-authority-wallet-setup Created 
+ Container eunomia-authority-wallet Creating 
+ Container eunomia-authority-wallet Created 
+ Container eunomia-authority Creating 
+ Container eunomia-authority Created 
+ Container eunomia-authority-db Starting 
+ Container eunomia-authority-db Started 
+ Container eunomia-authority-db Waiting 
+ Container eunomia-authority-db Waiting 
+ Container eunomia-authority-db Healthy 
+ Container eunomia-authority-setup Starting 
+ Container eunomia-authority-db Healthy 
+ Container eunomia-authority-wallet-setup Starting 
+ Container eunomia-authority-wallet-setup Started 
+ Container eunomia-authority-wallet-setup Waiting 
+ Container eunomia-authority-setup Started 
+ Container eunomia-authority-wallet-setup Exited 
+ Container eunomia-authority-wallet Starting 
+ Container eunomia-authority-wallet Started 
+ Container eunomia-authority-setup Waiting 
+ Container eunomia-authority-wallet Waiting 
+ Container eunomia-authority-setup Exited 
+ Container eunomia-authority-wallet Healthy 
+ Container eunomia-authority Starting 
+ Container eunomia-authority Started 
+ Container eunomia-authority-wallet Waiting 
+ Container eunomia-authority-setup Waiting 
+ Container eunomia-authority Waiting 
+ Container eunomia-authority-db Waiting 
+ Container eunomia-authority-wallet-setup Waiting 
+ Container eunomia-authority-setup Exited 
+ Container eunomia-authority-wallet Healthy 
+ Container eunomia-authority-db Healthy 
+ Container eunomia-authority-wallet-setup Exited 
+ Container eunomia-authority Healthy 
+authority is ready
+
+Authority 'authority':
+  Console          http://127.0.0.1:1600/admin
+  API              http://127.0.0.1:1600/api/v1
+  From containers  http://host.docker.internal:1600
+  Postgres         127.0.0.1:15400
+  Logs             eunomia logs authority
+
+Create agents and onboard them with it: eunomia agent add <name> --authority authority
+
+[2026-11-30T14:47:36.081329+00:00] CLI emergency up
+ Container aemet-backend Running 
+ Container ume-backend Running 
+ Container ume-backend Waiting 
+ Container aemet-backend Waiting 
+container aemet-backend is unhealthy
+command failed (1): docker compose --env-file /home/inarbaiza/GaiaX-Workshop/Hackaton-2026-11-30/eunomia-deployment/versions.env -f /home/inarbaiza/GaiaX-Workshop/Hackaton-2026-11-30/eunomia-deployment/emergency/service/docker-compose.yaml up -d --wait --remove-orphans
+
+[2026-11-30T14:47:37.257306+00:00] ServiceError('No se ha completado una operación de Eunomia. Consulta diagnostico.log.')

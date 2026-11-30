@@ -1,0 +1,43 @@
+name: emergency-backends
+
+services:
+
+  aemet-backend:
+    image: nginx:alpine
+    container_name: aemet-backend
+    restart: unless-stopped
+    ports:
+      - "1510:80"
+    volumes:
+      - ./aemet:/usr/share/nginx/html:ro
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1/weather.json
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ume-backend:
+    image: nginx:alpine
+    container_name: ume-backend
+    restart: unless-stopped
+    ports:
+      - "1511:80"
+    volumes:
+      - ./ume:/usr/share/nginx/html:ro
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1/wildfires.json
+      interval: 5s
+      timeout: 3s
+      retries: 10

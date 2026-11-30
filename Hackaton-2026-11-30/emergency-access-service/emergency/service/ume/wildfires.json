@@ -1,0 +1,32 @@
+[
+  {
+    "incidentId": "FIRE-2026-001",
+    "incidentType": "WILDFIRE",
+    "location": "Zaragoza",
+    "latitude": 41.6500,
+    "longitude": -0.9100,
+    "detectedAt": "2026-11-30T08:30:00Z",
+    "affectedAreaHa": 125,
+    "severity": "HIGH",
+    "status": "ACTIVE",
+    "deployedPersonnel": 85,
+    "groundVehicles": 12,
+    "aerialResources": 3,
+    "simulated": true
+  },
+  {
+    "incidentId": "FIRE-2026-002",
+    "incidentType": "WILDFIRE",
+    "location": "Madrid",
+    "latitude": 40.5200,
+    "longitude": -3.8100,
+    "detectedAt": "2026-11-29T14:15:00Z",
+    "affectedAreaHa": 32,
+    "severity": "MODERATE",
+    "status": "CONTROLLED",
+    "deployedPersonnel": 30,
+    "groundVehicles": 6,
+    "aerialResources": 1,
+    "simulated": true
+  }
+]

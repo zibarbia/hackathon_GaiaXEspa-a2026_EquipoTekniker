@@ -1,0 +1,13 @@
+services:
+  patrols-backend:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "1512:80"
+    volumes:
+      - ./data:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/patrols.json"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

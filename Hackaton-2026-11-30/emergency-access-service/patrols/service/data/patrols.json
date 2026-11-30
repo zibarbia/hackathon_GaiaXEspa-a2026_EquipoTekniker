@@ -1,0 +1,26 @@
+[
+  {
+    "patrolId": "DEMO-P01",
+    "city": "Valencia",
+    "sector": "Sector ficticio A",
+    "latitude": 39.4699,
+    "longitude": -0.3763,
+    "status": "AVAILABLE",
+    "personnel": 2,
+    "capability": "Evacuación y control de accesos",
+    "classification": "OFFICIAL_ONLY_DEMO",
+    "simulated": true
+  },
+  {
+    "patrolId": "DEMO-P02",
+    "city": "Valencia",
+    "sector": "Sector ficticio B",
+    "latitude": 39.46,
+    "longitude": -0.39,
+    "status": "ON_MISSION",
+    "personnel": 3,
+    "capability": "Apoyo a rescate",
+    "classification": "OFFICIAL_ONLY_DEMO",
+    "simulated": true
+  }
+]
