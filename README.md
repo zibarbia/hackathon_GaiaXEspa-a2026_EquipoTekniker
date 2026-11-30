@@ -69,3 +69,14 @@ python3 emergency-access-service/access_service.py \
   --repo "$PWD/eunomia-deployment" \
   --close "$PWD/emergency-access-service/runs/RUTA/acceso.json"
 ```
+
+
+## Limitaciones y próximos pasos
+
+Por el tiempo disponible durante el hackathon, la demo tiene estas limitaciones:
+
+- **Identidad y permisos simulados.** No verificamos la identidad ni la condición de oficial del solicitante. El siguiente paso sería emitir credenciales verificables (VC) según sus permisos y aplicar políticas ODRL en los proveedores para exigir las credenciales correspondientes. Actualmente, el script filtra el acceso por perfil y los backends de datos no requieren autenticación directa.
+
+- **Solicitud de acceso por terminal.** Falta desarrollar un canal fuera del espacio de datos, como una plataforma web, donde los equipos sobre el terreno puedan identificarse y solicitar información al gestor.
+
+- **Datos sintéticos y estáticos.** Los proveedores simulan AEMET, UME y Policía. La integración con fuentes reales permitiría validar el servicio con información actualizada y escenarios más representativos.
